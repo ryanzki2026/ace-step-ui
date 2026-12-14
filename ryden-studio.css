@@ -1,0 +1,52 @@
+﻿:root {
+  --ryden-bg: #090a0f;
+  --ryden-surface: #11131c;
+  --ryden-surface-elevated: #181b28;
+  --ryden-border: rgba(148, 163, 184, 0.14);
+  --ryden-accent: #8b5cf6;
+  --ryden-accent-cyan: #22d3ee;
+  --ryden-glow: 0 0 24px rgba(139, 92, 246, 0.28);
+}
+
+html.dark body,
+body {
+  background-color: var(--ryden-bg) !important;
+  color: #f1f5f9;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Studio Panel & Card Surfaces */
+.ryden-panel {
+  background: linear-gradient(180deg, rgba(24, 27, 40, 0.92) 0%, rgba(17, 19, 28, 0.96) 100%);
+  border: 1px solid var(--ryden-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.ryden-glow-btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #06b6d4 100%);
+  box-shadow: var(--ryden-glow);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.ryden-glow-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Custom Studio Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #272b3f;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}

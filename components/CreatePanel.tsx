@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+﻿import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { SongwritingWorkbench } from './SongwritingWorkbench';
 import { Sparkles, ChevronDown, Settings2, Trash2, Music2, Sliders, Dices, Hash, RefreshCw, Plus, Upload, Play, Pause, Loader2 } from 'lucide-react';
 import { GenerationParams, Song } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -1183,7 +1184,7 @@ export const CreatePanel: React.FC<CreatePanelProps> = ({
                             </span>
                             {fetchedModels.find(m => m.name === model.id)?.is_preloaded && (
                               <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
-                                {fetchedModels.find(m => m.name === model.id)?.is_active ? '● Active' : '● Ready'}
+                                {fetchedModels.find(m => m.name === model.id)?.is_active ? 'â— Active' : 'â— Ready'}
                               </span>
                             )}
                           </div>
@@ -1545,6 +1546,12 @@ export const CreatePanel: React.FC<CreatePanelProps> = ({
             </div>
 
             {/* Lyrics Input */}
+            <SongwritingWorkbench
+              prompt={style}
+              lyrics={lyrics}
+              onChangePrompt={setStyle}
+              onChangeLyrics={setLyrics}
+            />
             <div
               ref={lyricsRef}
               className="bg-white dark:bg-suno-card rounded-xl border border-zinc-200 dark:border-white/5 overflow-hidden transition-colors group focus-within:border-zinc-400 dark:focus-within:border-white/20 relative flex flex-col"
@@ -2195,7 +2202,7 @@ export const CreatePanel: React.FC<CreatePanelProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    // Convert source audio to LM codes — requires Gradio lambda (not exposed as API)
+                    // Convert source audio to LM codes â€” requires Gradio lambda (not exposed as API)
                     // This is a placeholder: Gradio's convert_src_audio_to_codes_wrapper is not a named endpoint
                     console.log('Convert to Codes: requires source audio upload. Use Gradio UI for this feature.');
                   }}
@@ -2208,7 +2215,7 @@ export const CreatePanel: React.FC<CreatePanelProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    // Transcribe audio codes to metadata — requires Gradio lambda (not exposed as API)
+                    // Transcribe audio codes to metadata â€” requires Gradio lambda (not exposed as API)
                     console.log('Transcribe: requires audio codes. Use Gradio UI for this feature.');
                   }}
                   disabled={!audioCodes.trim()}
@@ -2788,3 +2795,4 @@ export const CreatePanel: React.FC<CreatePanelProps> = ({
     </div>
   );
 };
+
